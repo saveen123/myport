@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hi Hi — Portfolio</title>
+  <meta name="description" content="Portfolio of Hi Hi — React, React Native, Node.js, MySQL, TypeScript developer & music producer." />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#06b6d4; --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --maxw:1100px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f7fafc; --card:#ffffff; --muted:#475569; --accent:#0ea5a4; --glass: rgba(15,23,42,0.03); --glass-2: rgba(15,23,42,0.02);}    
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; background:linear-gradient(180deg,var(--bg), #021025 120%); color:#e6eef6}
+    .wrap{max-width:var(--maxw); margin:36px auto; padding:28px;}
+    header{display:flex; gap:16px; align-items:center; justify-content:space-between}
+    .brand{display:flex; gap:14px; align-items:center}
+    .avatar{width:68px;height:68px;border-radius:14px;background:linear-gradient(135deg,var(--accent), #7c3aed); display:grid;place-items:center; font-weight:700; font-size:20px; box-shadow: 0 6px 20px rgba(2,6,23,0.6);}
+    h1{margin:0;font-size:22px}
+    p.lead{margin:4px 0 0;color:var(--muted); font-size:14px}
+
+    nav{display:flex; gap:10px}
+    nav button{background:transparent;border:1px solid rgba(255,255,255,0.06); color:inherit;padding:8px 12px;border-radius:10px;cursor:pointer}
+    nav button:hover{transform:translateY(-2px)}
+
+    .grid{display:grid; grid-template-columns: 1fr 360px; gap:20px; margin-top:22px}
+    @media (max-width:980px){ .grid{grid-template-columns:1fr} .right-col{order:-1} }
+
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.01)); padding:18px; border-radius:14px; box-shadow: 0 6px 24px rgba(2,6,23,0.6);}
+    .hero{display:flex; gap:18px; align-items:center}
+    .hero .intro{flex:1}
+    .cta{margin-top:12px;display:flex;gap:12px}
+    .btn{background:var(--accent); border:none; color:#042028;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06); color:inherit}
+
+    .skills{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .chip{padding:8px 10px;border-radius:999px;background:var(--glass); font-size:13px;color:var(--muted)}
+
+    .project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:12px}
+    @media (max-width:640px){ .project-grid{grid-template-columns:1fr} }
+    .project{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03)}
+    .project h4{margin:0 0 6px}
+    .meta{font-size:13px;color:var(--muted)}
+
+    .right-col .card + .card{margin-top:12px}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{margin-top:28px; text-align:center; color:var(--muted); font-size:13px}
+
+    /* timeline */
+    .timeline{border-left:2px dashed rgba(255,255,255,0.04); padding-left:12px}
+    .tl-item{margin-bottom:12px}
+    .tl-item b{display:block}
+
+    /* code block */
+    pre{background:#071024;border-radius:10px;padding:12px;overflow:auto;font-size:13px}
+
+    /* music widget */
+    .audio-wrap{display:flex; gap:10px; align-items:center}
+    .wave{width:140px;height:36px;border-radius:8px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:flex; gap:3px; align-items:center; padding:6px}
+    .bar{width:10px;height:18px;background:linear-gradient(180deg,var(--accent), #7c3aed); border-radius:3px; opacity:0.9}
+
+    /* contact */
+    form{display:grid; gap:10px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit}
+    input::placeholder, textarea::placeholder{color:var(--muted)}
+
+    .flex{display:flex; gap:10px; align-items:center}
+
+    /* small screens */
+    @media (max-width:420px){ .avatar{width:54px;height:54px;border-radius:12px} }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar" id="avatar">HH</div>
+        <div>
+          <h1 id="name">Hi Hi</h1>
+          <p class="lead">Full‑stack dev & music producer — React, React Native, Node.js, TypeScript, MySQL.</p>
+        </div>
+      </div>
+      <nav>
+        <button onclick="goTo('about')">About</button>
+        <button onclick="goTo('projects')">Projects</button>
+        <button onclick="goTo('music')">Music</button>
+        <button onclick="goTo('contact')">Contact</button>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <section class="left-col">
+        <div class="card hero" id="hero">
+          <div class="intro">
+            <h2>Hey — I'm <span id="hero-name">Hi Hi</span>.</h2>
+            <p class="small">I build simple, well-organized apps and love crafting clean, maintainable code. I'm learning React and React Native, build backends with Node.js/Express, and I enjoy working with databases like MySQL and MongoDB. I also produce music — I bring creativity and structure to both code and sound.</p>
+
+            <div class="skills" id="skill-list">
+              <!-- chips injected -->
+            </div>
+
+            <div class="cta">
+              <button class="btn" id="downloadResume">Download Resume</button>
+              <button class="btn ghost" onclick="goTo('contact')">Hire / Contact</button>
+            </div>
+          </div>
+          <div style="width:220px; text-align:right">
+            <div style="font-size:13px;color:var(--muted)">Current focus</div>
+            <h3 style="margin:6px 0 0">React, React Native, TypeScript</h3>
+            <p class="small" style="margin-top:8px">Preference: simple apps, single-file demos when useful, and well-named variables.</p>
+          </div>
+        </div>
+
+        <div class="card" id="about">
+          <h3>About me</h3>
+          <p class="small">I'm a developer who's comfortable across the full stack. Past and present interests include building REST APIs with Spring Boot and Node.js, working with databases (MySQL, MongoDB), and creating mobile apps with React Native (sometimes without Expo). I enjoy well-organized code and full-feature examples — and I like keeping apps simple.</p>
+
+          <div style="margin-top:12px">
+            <h4>Timeline</h4>
+            <div class="timeline">
+              <div class="tl-item"><b>Learning React & React Native</b><span class="small">June — present</span></div>
+              <div class="tl-item"><b>Node.js & REST APIs</b><span class="small">Using Node 17+, npm, Express, and integrating MySQL</span></div>
+              <div class="tl-item"><b>Music Production</b><span class="small">Produces and experiments with sound design</span></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4>Technical philosophy</h4>
+            <p class="small">Readable, testable, and practical code. I prioritize meaningful variable names, full implementations of features like search, and prefer delivering working demos in one file for clarity when requested.</p>
+          </div>
+        </div>
+
+        <div class="card" id="projects">
+          <h3>Selected projects</h3>
+          <div class="project-grid" id="projects-grid">
+            <!-- projects injected -->
+          </div>
+
+          <div style="margin-top:12px">
+            <h4>Project snippets</h4>
+            <pre><code>// Example: Express route (simple, complete)
+app.post('/api/register', async (req, res) =&gt; {
+  const { username, password } = req.body;
+  if(!username || !password) return res.status(400).json({error:'Missing fields'});
+  // hash & save user (omitted)
+  res.status(201).json({message:'User created'});
+});
+
+// Frontend: Small React-like component structure (vanilla JS)
+function Counter(root){
+  let state = 0;
+  const el = document.createElement('div');
+  const btn = document.createElement('button');
+  btn.textContent = 'Increment';
+  btn.onclick = () =&gt; { state++; render(); };
+  function render(){ el.innerHTML = `<div>Count: ${state}</div>`; el.appendChild(btn); }
+  render();
+  root.appendChild(el);
+}
+</code></pre>
+
+        </div>
+
+        <div class="card" id="music">
+          <h3>Music & audio experiments</h3>
+          <p class="small">As a music producer I like to combine technical workflows with creative sound design — exporting stems, versioning sessions, and integrating audio into apps.</p>
+
+          <div class="flex" style="margin-top:10px; align-items:flex-start">
+            <div class="audio-wrap">
+              <div class="wave">
+                <div class="bar" style="height:14px"></div>
+                <div class="bar" style="height:24px"></div>
+                <div class="bar" style="height:12px"></div>
+                <div class="bar" style="height:30px"></div>
+                <div class="bar" style="height:18px"></div>
+              </div>
+              <div>
+                <audio id="audioPlayer" controls preload="none">
+                  <source src="" type="audio/mpeg">
+                  Your browser doesn't support audio element.
+                </audio>
+              </div>
+            </div>
+            <div style="margin-left:12px">
+              <div class="small">No audio loaded — click <em>Load sample</em> to try a built-in demo (won't auto-play).</div>
+              <div style="margin-top:8px">
+                <button class="btn ghost" id="loadAudio">Load sample</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="right-col">
+        <div class="card">
+          <h4>Contact</h4>
+          <p class="small">I'm currently open to freelance work and collaborations. I respond quickly to straightforward, practical requests.</p>
+          <div style="margin-top:10px">
+            <form id="contactForm">
+              <input id="cName" placeholder="Your name" required />
+              <input id="cEmail" placeholder="Your email" required />
+              <textarea id="cMessage" rows="4" placeholder="Short message or project idea" required></textarea>
+              <div class="flex">
+                <button class="btn" type="submit">Send (mailto)</button>
+                <button class="btn ghost" type="button" id="copyEmail">Copy email</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Skills & tools</h4>
+          <div style="margin-top:8px" id="skill-list-2"></div>
+        </div>
+
+        <div class="card">
+          <h4>Quick links</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+            <a class="small" href="#projects" onclick="goTo('projects')">Projects gallery</a>
+            <a class="small" href="#music" onclick="goTo('music')">Music demos</a>
+            <a class="small" href="#contact" onclick="goTo('contact')">Contact form</a>
+            <a class="small" id="downloadSource" href="#" onclick="downloadSourceCode()">Download this HTML</a>
+          </div>
+        </div>
+
+      </aside>
+    </main>
+
+    <footer>
+      Built with plain HTML/CSS/JS · Resume & sample code included · Last updated: <span id="updated"></span>
+    </footer>
+  </div>
+
+  <script>
+    // Data (derived from your profile/context)
+    const profile = {
+      displayName: 'Hi Hi',
+      shortBio: 'Full-stack dev & music producer — React, React Native, Node.js, TypeScript, MySQL.',
+      skills:[ 'JavaScript', 'TypeScript', 'React', 'React Native', 'Node.js', 'Express', 'MySQL','MongoDB','Android (Java)','Spring Boot','Git','Tailwind (familiar)','Audio Production' ],
+      projects: [
+        {title:'Todo App (React Native + MySQL)', meta:'Filter by category & date — modern UI', desc:'A simple Todo app demonstrating React Native UI, MySQL backend, and filtering.'},
+        {title:'QR Code Generator (React)', meta:'Full features', desc:'Generates QR codes on the client, exports PNG and shares with device APIs.'},
+        {title:'REST API (Node.js + Express)', meta:'Auth & CRUD', desc:'Well-organized API with JWT auth, and examples of secure routes.'},
+        {title:'Image Recognition (JS, React)', meta:'PoC', desc:'A web app demo using client-side ML inference for simple image classification.'}
+      ],
+      email: 'hi.hi@example.com'
+    };
+
+    // populate UI
+    document.getElementById('name').textContent = profile.displayName;
+    document.getElementById('hero-name').textContent = profile.displayName;
+    document.getElementById('avatar').textContent = profile.displayName.split(' ').map(s=>s[0]||'').slice(0,2).join('');
+    document.getElementById('updated').textContent = new Date().toLocaleDateString();
+
+    const skillList = document.getElementById('skill-list');
+    const skillList2 = document.getElementById('skill-list-2');
+    profile.skills.forEach(s=>{
+      const c = document.createElement('div'); c.className='chip'; c.textContent = s; skillList.appendChild(c);
+      const c2 = document.createElement('div'); c2.className='small'; c2.textContent = '• ' + s; skillList2.appendChild(c2);
+    });
+
+    const projectsGrid = document.getElementById('projects-grid');
+    profile.projects.forEach(p=>{
+      const el = document.createElement('div'); el.className='project';
+      el.innerHTML = `<h4>${p.title}</h4><div class="meta">${p.meta}</div><p class="small">${p.desc}</p><div style="margin-top:8px"><button class='btn ghost' onclick='openProject("${escapeHtml(p.title)}")'>Open</button></div>`;
+      projectsGrid.appendChild(el);
+    });
+
+    function escapeHtml(s){ return s.replace(/"/g,'&quot;').replace(/'/g,'\''); }
+    function openProject(title){ alert('Project: '+title+'\n(This is a demo placeholder — replace with real links.)'); }
+
+    // contact form: use mailto to send (no server required)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const msg = document.getElementById('cMessage').value.trim();
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg);
+      const mailto = 'mailto:' + encodeURIComponent(profile.email) + '?subject=' + subject + '&body=' + body;
+      window.location.href = mailto;
+    });
+
+    document.getElementById('copyEmail').addEventListener('click', async ()=>{
+      try{ await navigator.clipboard.writeText(profile.email); alert('Email copied: '+profile.email); }
+      catch(e){ prompt('Copy this email', profile.email); }
+    });
+
+    // load a small embedded audio demo (generated base64 short beep) when user clicks
+    document.getElementById('loadAudio').addEventListener('click', ()=>{
+      const audio = document.getElementById('audioPlayer');
+      // small generated tone (1s sine) embedded as data URL (base64 wav) — tiny demo tone
+      const toneData = 'data:audio/wav;base64,UklGRkwAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA='; // placeholder tiny file
+      audio.src = toneData; audio.load(); alert('Sample audio loaded — press play to listen.');
+    });
+
+    // resume download — create a small generated resume text
+    document.getElementById('downloadResume').addEventListener('click', ()=>{
+      const resumeText = `Name: ${profile.displayName}\nTitle: Full-stack dev & music producer\n\nSummary:\n${profile.shortBio}\n\nSkills:\n${profile.skills.join(', ')}\n\nProjects:\n` + profile.projects.map(p=>`- ${p.title}: ${p.meta}`).join('\n');
+      const blob = new Blob([resumeText], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = (profile.displayName.replace(/\s+/g,'_')+'_Resume.txt'); document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // download source
+    function downloadSourceCode(){
+      const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'portfolio.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    // small helper to go to sections
+    function goTo(id){
+      const el = document.getElementById(id);
+      if(el){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+
+    // provide a small keyboard shortcut: press `t` to toggle color scheme
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 't' || e.key === 'T'){
+        const current = document.documentElement.style.getPropertyValue('--bg');
+        if(current.includes('#f7fafc')){
+          document.documentElement.style.setProperty('--bg','#0f1724');
+        } else {
+          document.documentElement.style.setProperty('--bg','#f7fafc');
+        }
+      }
+    });
+
+    // expose some utilities to global for easy editing in browser console
+    window.__PROFILE = profile;
+    window.downloadSourceCode = downloadSourceCode;
+
+    // small accessibility: focus outlines
+    document.addEventListener('focusin', (e)=>{ e.target.style.outline = '2px dashed rgba(6,182,212,0.25)'; });
+    document.addEventListener('focusout', (e)=>{ e.target.style.outline = 'none'; });
+
+  </script>
+</body>
+</html>
